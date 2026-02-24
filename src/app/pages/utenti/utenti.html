@@ -1,0 +1,19 @@
+<ul>
+  @for (u of utenti; track u.id) {
+    <li>
+      {{ u.nome }} - {{ u.email }}
+      <button (click)="caricaUtenteSingolo(u.id)">Dettagli</button>
+    </li>
+  }
+</ul>
+
+<hr>
+
+@if (utenteSelezionato) {
+  <div>
+    <h3>Dettaglio Utente</h3>
+    <p>Nome: {{ utenteSelezionato.nome }}</p>
+    <p>Email: {{ utenteSelezionato.email }}</p>
+    <p>Città: {{ utenteSelezionato.citta }}</p>
+  </div>
+}
